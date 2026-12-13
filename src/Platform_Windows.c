@@ -577,9 +577,12 @@ static cc_result ParseHost(const char* host, int port, cc_sockaddr* addrs, int* 
 
 cc_result Socket_Create(cc_socket* s, cc_sockaddr* addr) {
 	SOCKADDR* raw_addr = (SOCKADDR*)addr->data;
+	int noDelay = 1;
 
 	*s = _socket(raw_addr->sa_family, SOCK_STREAM, IPPROTO_TCP);
 	if (*s == -1) return _WSAGetLastError();
+
+	_setsockopt(*s, IPPROTO_TCP, TCP_NODELAY, (const char*)&noDelay, sizeof(noDelay));
 
 	return 0;
 }
